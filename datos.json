@@ -1,0 +1,579 @@
+[
+    {
+        "model": "auth.permission",
+        "pk": 1,
+        "fields": {
+            "name": "Can add log entry",
+            "content_type": 1,
+            "codename": "add_logentry"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 2,
+        "fields": {
+            "name": "Can change log entry",
+            "content_type": 1,
+            "codename": "change_logentry"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 3,
+        "fields": {
+            "name": "Can delete log entry",
+            "content_type": 1,
+            "codename": "delete_logentry"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 4,
+        "fields": {
+            "name": "Can view log entry",
+            "content_type": 1,
+            "codename": "view_logentry"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 5,
+        "fields": {
+            "name": "Can add permission",
+            "content_type": 2,
+            "codename": "add_permission"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 6,
+        "fields": {
+            "name": "Can change permission",
+            "content_type": 2,
+            "codename": "change_permission"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 7,
+        "fields": {
+            "name": "Can delete permission",
+            "content_type": 2,
+            "codename": "delete_permission"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 8,
+        "fields": {
+            "name": "Can view permission",
+            "content_type": 2,
+            "codename": "view_permission"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 9,
+        "fields": {
+            "name": "Can add group",
+            "content_type": 3,
+            "codename": "add_group"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 10,
+        "fields": {
+            "name": "Can change group",
+            "content_type": 3,
+            "codename": "change_group"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 11,
+        "fields": {
+            "name": "Can delete group",
+            "content_type": 3,
+            "codename": "delete_group"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 12,
+        "fields": {
+            "name": "Can view group",
+            "content_type": 3,
+            "codename": "view_group"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 13,
+        "fields": {
+            "name": "Can add user",
+            "content_type": 4,
+            "codename": "add_user"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 14,
+        "fields": {
+            "name": "Can change user",
+            "content_type": 4,
+            "codename": "change_user"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 15,
+        "fields": {
+            "name": "Can delete user",
+            "content_type": 4,
+            "codename": "delete_user"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 16,
+        "fields": {
+            "name": "Can view user",
+            "content_type": 4,
+            "codename": "view_user"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 17,
+        "fields": {
+            "name": "Can add content type",
+            "content_type": 5,
+            "codename": "add_contenttype"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 18,
+        "fields": {
+            "name": "Can change content type",
+            "content_type": 5,
+            "codename": "change_contenttype"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 19,
+        "fields": {
+            "name": "Can delete content type",
+            "content_type": 5,
+            "codename": "delete_contenttype"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 20,
+        "fields": {
+            "name": "Can view content type",
+            "content_type": 5,
+            "codename": "view_contenttype"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 21,
+        "fields": {
+            "name": "Can add session",
+            "content_type": 6,
+            "codename": "add_session"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 22,
+        "fields": {
+            "name": "Can change session",
+            "content_type": 6,
+            "codename": "change_session"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 23,
+        "fields": {
+            "name": "Can delete session",
+            "content_type": 6,
+            "codename": "delete_session"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 24,
+        "fields": {
+            "name": "Can view session",
+            "content_type": 6,
+            "codename": "view_session"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 25,
+        "fields": {
+            "name": "Can add producto",
+            "content_type": 7,
+            "codename": "add_producto"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 26,
+        "fields": {
+            "name": "Can change producto",
+            "content_type": 7,
+            "codename": "change_producto"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 27,
+        "fields": {
+            "name": "Can delete producto",
+            "content_type": 7,
+            "codename": "delete_producto"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 28,
+        "fields": {
+            "name": "Can view producto",
+            "content_type": 7,
+            "codename": "view_producto"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 29,
+        "fields": {
+            "name": "Can add cancion",
+            "content_type": 8,
+            "codename": "add_cancion"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 30,
+        "fields": {
+            "name": "Can change cancion",
+            "content_type": 8,
+            "codename": "change_cancion"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 31,
+        "fields": {
+            "name": "Can delete cancion",
+            "content_type": 8,
+            "codename": "delete_cancion"
+        }
+    },
+    {
+        "model": "auth.permission",
+        "pk": 32,
+        "fields": {
+            "name": "Can view cancion",
+            "content_type": 8,
+            "codename": "view_cancion"
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 1,
+        "fields": {
+            "password": "pbkdf2_sha256$1000000$iP0LkP1uTfC29DGyy7DZQ8$ujPFXyqroINaheBojQZfjyhT5s9uiD72YutlcJuw9Kg=",
+            "last_login": "2025-11-26T05:26:28.469Z",
+            "is_superuser": true,
+            "username": "Bastian",
+            "first_name": "",
+            "last_name": "",
+            "email": "",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-10-24T05:19:18.847Z",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 2,
+        "fields": {
+            "password": "pbkdf2_sha256$1000000$vC4rPVg2Gkac83Um41akUC$uydcjoVhNsTqjvtFMMEM96POVdos9VLTwcXH4AfmFIc=",
+            "last_login": "2025-11-26T05:17:51.311Z",
+            "is_superuser": false,
+            "username": "Nicole",
+            "first_name": "",
+            "last_name": "",
+            "email": "",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2025-11-01T23:30:40.999Z",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 3,
+        "fields": {
+            "password": "pbkdf2_sha256$1000000$at2KOsJyRMI4z92CtYRceC$LmvaLyACAx1ZJ8tzd/VFv49QfU+zxiligt/uOvSDLtA=",
+            "last_login": "2025-11-26T01:30:42.589Z",
+            "is_superuser": false,
+            "username": "Marce",
+            "first_name": "",
+            "last_name": "",
+            "email": "",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-11-02T02:52:13.864Z",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "contenttypes.contenttype",
+        "pk": 1,
+        "fields": {
+            "app_label": "admin",
+            "model": "logentry"
+        }
+    },
+    {
+        "model": "contenttypes.contenttype",
+        "pk": 2,
+        "fields": {
+            "app_label": "auth",
+            "model": "permission"
+        }
+    },
+    {
+        "model": "contenttypes.contenttype",
+        "pk": 3,
+        "fields": {
+            "app_label": "auth",
+            "model": "group"
+        }
+    },
+    {
+        "model": "contenttypes.contenttype",
+        "pk": 4,
+        "fields": {
+            "app_label": "auth",
+            "model": "user"
+        }
+    },
+    {
+        "model": "contenttypes.contenttype",
+        "pk": 5,
+        "fields": {
+            "app_label": "contenttypes",
+            "model": "contenttype"
+        }
+    },
+    {
+        "model": "contenttypes.contenttype",
+        "pk": 6,
+        "fields": {
+            "app_label": "sessions",
+            "model": "session"
+        }
+    },
+    {
+        "model": "contenttypes.contenttype",
+        "pk": 7,
+        "fields": {
+            "app_label": "gestion_productos",
+            "model": "producto"
+        }
+    },
+    {
+        "model": "contenttypes.contenttype",
+        "pk": 8,
+        "fields": {
+            "app_label": "gestion_productos",
+            "model": "cancion"
+        }
+    },
+    {
+        "model": "sessions.session",
+        "pk": "4mcqxtc43xy0yiebgh5xdbliolez60uy",
+        "fields": {
+            "session_data": ".eJxVjEEOgjAQRe_StWmmlimtS_ecgcxMB4saSCisjHdXEha6_e-9_zI9bWvpt6pLP2ZzMc6cfjcmeei0g3yn6TZbmad1Gdnuij1otd2c9Xk93L-DQrV868GR54AhyIACjhwmr4HOEbARJQYnjXBkjcoRPQJQCphhSL5ppRXz_gDoJDfz:1vO7ut:3OQjlKpJ7YzZxm5wEo6wm1Wwm9fSM_bzuEKOyVLUSwI",
+            "expire_date": "2025-12-10T05:18:11.591Z"
+        }
+    },
+    {
+        "model": "sessions.session",
+        "pk": "8azbr79ehscnyzqrjhd4dd4vibhd67m7",
+        "fields": {
+            "session_data": ".eJxVjEEOgjAQRe_StWmmlimtS_ecgcxMB4saSCisjHdXEha6_e-9_zI9bWvpt6pLP2ZzMc6cfjcmeei0g3yn6TZbmad1Gdnuij1otd2c9Xk93L-DQrV868GR54AhyIACjhwmr4HOEbARJQYnjXBkjcoRPQJQCphhSL5ppRXz_gDoJDfz:1vFKkQ:hrW2HNX1hlG5eOAyUeZmlXmb-AJjf8q5hv7n6DdRPlw",
+            "expire_date": "2025-11-15T23:11:02.615Z"
+        }
+    },
+    {
+        "model": "sessions.session",
+        "pk": "gy2j3zv4zjcd1kcbajmpsbvife10uc8n",
+        "fields": {
+            "session_data": ".eJxVjMsOwiAQRf-FtSHlKbh07zeQgRmkaiAp7cr479KkC92ec-59swDbWsLWaQkzsgsT7PTLIqQn1V3gA-q98dTqusyR7wk_bOe3hvS6Hu3fQYFexjpLaTXks87oso-eAASiAvQDWiMNxXEGThhlE8jJS3DaAqFH5dWk2OcLE-I4wg:1vCBs9:M6NWfYFEj8MEU8iIyg3-XHTsTCvaDVouhnvDh7XvB3I",
+            "expire_date": "2025-11-07T07:06:01.120Z"
+        }
+    },
+    {
+        "model": "sessions.session",
+        "pk": "gzvj2gc7hbqveh47pm5lg7mwshy0d7ua",
+        "fields": {
+            "session_data": ".eJxVjEEOgjAQRe_StWmmlimtS_ecgcxMB4saSCisjHdXEha6_e-9_zI9bWvpt6pLP2ZzMc6cfjcmeei0g3yn6TZbmad1Gdnuij1otd2c9Xk93L-DQrV868GR54AhyIACjhwmr4HOEbARJQYnjXBkjcoRPQJQCphhSL5ppRXz_gDoJDfz:1vO7I9:hzS-SRtSgp4hnelVT3kAgCtXtauCv3ys4k6C20WGhH4",
+            "expire_date": "2025-12-10T04:38:09.214Z"
+        }
+    },
+    {
+        "model": "sessions.session",
+        "pk": "hftj1m3r5mftuhc667o94z3t366xjjog",
+        "fields": {
+            "session_data": ".eJxVjEEOgjAQRe_StWmmlimtS_ecgcxMB4saSCisjHdXEha6_e-9_zI9bWvpt6pLP2ZzMc6cfjcmeei0g3yn6TZbmad1Gdnuij1otd2c9Xk93L-DQrV868GR54AhyIACjhwmr4HOEbARJQYnjXBkjcoRPQJQCphhSL5ppRXz_gDoJDfz:1vO4t1:us83hghyfQOccUkmUWF5uc7myxhyGviqPnHxfIx9M5M",
+            "expire_date": "2025-12-10T02:04:03.254Z"
+        }
+    },
+    {
+        "model": "sessions.session",
+        "pk": "rs2732omo0715gxmajwbsq27ocgq9csw",
+        "fields": {
+            "session_data": ".eJxVjEEOgjAQRe_StWmmlimtS_ecgcxMB4saSCisjHdXEha6_e-9_zI9bWvpt6pLP2ZzMc6cfjcmeei0g3yn6TZbmad1Gdnuij1otd2c9Xk93L-DQrV868GR54AhyIACjhwmr4HOEbARJQYnjXBkjcoRPQJQCphhSL5ppRXz_gDoJDfz:1vO6CX:hgnuWRo283BfGZepeWJVCX1GKLl9MANfVWbrgDTqlQ4",
+            "expire_date": "2025-12-10T03:28:17.811Z"
+        }
+    },
+    {
+        "model": "sessions.session",
+        "pk": "y1dgtboabvi6ptezf46wwzhkdrznwv30",
+        "fields": {
+            "session_data": ".eJxVjEEOgjAQRe_StWmmlimtS_ecgcxMB4saSCisjHdXEha6_e-9_zI9bWvpt6pLP2ZzMc6cfjcmeei0g3yn6TZbmad1Gdnuij1otd2c9Xk93L-DQrV868GR54AhyIACjhwmr4HOEbARJQYnjXBkjcoRPQJQCphhSL5ppRXz_gDoJDfz:1vO5Pb:7qHTM4bV-qW2lC1fAs7ZcKCtc6p9rHdRqHshIVxp5bo",
+            "expire_date": "2025-12-10T02:37:43.384Z"
+        }
+    },
+    {
+        "model": "gestion_productos.producto",
+        "pk": 3,
+        "fields": {
+            "nombre": "Iron Maiden - Fear Of The Dark",
+            "descripcion": "Fear of the Dark es el noveno ßlbum de estudio de Iron Maiden, lanzado en 1992. Marc¾ un hito como el ·ltimo disco con Bruce Dickinson como vocalista antes de su regreso en 1999, fue el primero producido por Steve Harris y el ·ltimo con Martin Birch como productor.",
+            "precio": "45000.00",
+            "imagen": "imagenes_productos/Fear_Dark.jpg",
+            "fecha_creacion": "2025-11-02T02:14:05.424Z"
+        }
+    },
+    {
+        "model": "gestion_productos.producto",
+        "pk": 4,
+        "fields": {
+            "nombre": "Iron Maiden - Brave New World",
+            "descripcion": "\"Brave New World\" de Iron Maiden es el duodÚcimo ßlbum de estudio, lanzado en el a±o 2000, que marc¾ el regreso de Bruce Dickinson y Adrian Smith a la banda. Es notable por ser el primer ßlbum de la banda con tres guitarristas (Dickinson, Smith y Janick Gers) y por su sonido que combina el estilo clßsico de Maiden con elementos mßs modernos y progresivos. El ßlbum, inspirado en la novela dist¾pica de Aldous Huxley, presenta letras que abordan temas como la tecnologÝa, la sociedad moderna y la condici¾n humana.",
+            "precio": "44999.98",
+            "imagen": "imagenes_productos/Brave_World_bQnD71d.jpg",
+            "fecha_creacion": "2025-11-02T02:14:57.309Z"
+        }
+    },
+    {
+        "model": "gestion_productos.producto",
+        "pk": 5,
+        "fields": {
+            "nombre": "Metallica - And Justice For All",
+            "descripcion": "And Justice for All es el cuarto ßlbum de estudio de Metallica, lanzado en 1988, conocido por su sonido mßs complejo y Úpico, y por ser el primero con el bajista Jason Newsted, asÝ como el ·ltimo en el que Cliff Burton fue compositor. El ßlbum aborda temas de injusticia polÝtica y social, corrupci¾n gubernamental y los efectos de la guerra, utilizando metßforas complejas y canciones largas.",
+            "precio": "50000.00",
+            "imagen": "imagenes_productos/justice_all.jpg",
+            "fecha_creacion": "2025-11-02T02:18:47.040Z"
+        }
+    },
+    {
+        "model": "gestion_productos.producto",
+        "pk": 6,
+        "fields": {
+            "nombre": "Metallica - Kill 'Em All",
+            "descripcion": "Kill 'Em All es el ßlbum debut de Metallica,, lanzado en 1983, y es considerado un disco fundamental que defini¾ el gÚnero del thrash metal. Su sonido se caracteriza por la agresividad, velocidad y crudeza, y es conocido por canciones ic¾nicas como \"Hit the Lights,\" \"Motorbreath,\" \"Whiplash,\" y \"Seek & Destroy\". El tÝtulo se cambi¾ de Metal Up Your Ass a Kill 'Em All debido a las objeciones de la compa±Ýa discogrßfica.",
+            "precio": "40000.00",
+            "imagen": "imagenes_productos/Kill_all.jpg",
+            "fecha_creacion": "2025-11-02T02:21:37.287Z"
+        }
+    },
+    {
+        "model": "gestion_productos.producto",
+        "pk": 7,
+        "fields": {
+            "nombre": "Mõgo de Oz - Malicia, la noche de las brujas",
+            "descripcion": "\"Malicia, la noche de las brujas\" es el nuevo ßlbum de Mõgo de Oz, lanzado el 31 de octubre, que narra la historia de una bruja en la noche de Halloween. El disco combina el sonido clßsico de la banda con un estilo mßs moderno, e incluye temas celtas, divertidos y poÚticos, con la voz de Rafa Blas. La narrativa del ßlbum explora las raÝces de la protagonista, Maialen, en una saga de brujas.",
+            "precio": "40000.00",
+            "imagen": "imagenes_productos/Malicia.jpg",
+            "fecha_creacion": "2025-11-02T02:25:56.567Z"
+        }
+    },
+    {
+        "model": "gestion_productos.producto",
+        "pk": 8,
+        "fields": {
+            "nombre": "Mõgo de Oz - Gaia",
+            "descripcion": "El ßlbum Gaia de Mõgo de Oz es una ¾pera metal que narra la historia de la conquista de AmÚrica y el amor a la naturaleza, a travÚs de la conexi¾n entre dos personajes: Azaak, una joven azteca, y Pedro de Alcßzar, un marino espa±ol. Ambientado en el a±o 2003, el ßlbum comienza con la ejecuci¾n injusta de Alma Echegaray, quien resucita para contar la historia de Azaak y Pedro ocurrida en 1520, finalizando con su venganza contra el gobernador de Georgia.",
+            "precio": "45000.00",
+            "imagen": "imagenes_productos/GAIA.jpg",
+            "fecha_creacion": "2025-11-02T02:35:30.510Z"
+        }
+    },
+    {
+        "model": "gestion_productos.producto",
+        "pk": 9,
+        "fields": {
+            "nombre": "Mõgo de Oz - Gaia II: La voz dormida",
+            "descripcion": "Gaia II: La voz dormida es una ¾pera metal de Mõgo de Oz, que contin·a la historia del primer disco Gaia. El ßlbum, lanzado en 2006, narra la historia de Azaak, una indÝgena sudamericana capturada por la Inquisici¾n espa±ola, y sus torturas mientras estß encarcelada en Toledo, anticipando una venganza futura. El subtÝtulo \"La voz dormida\" hace referencia a una novela sobre mujeres encarceladas durante la Guerra Civil Espa±ola, y las letras del ßlbum, muy crÝticas con la Iglesia cat¾lica, causaron polÚmica.",
+            "precio": "50000.00",
+            "imagen": "imagenes_productos/Gaia_2.jpg",
+            "fecha_creacion": "2025-11-02T02:36:11.494Z"
+        }
+    },
+    {
+        "model": "gestion_productos.producto",
+        "pk": 10,
+        "fields": {
+            "nombre": "Mõgo de Oz - Finisterra",
+            "descripcion": "Finisterra es un ßlbum doble conceptual de Mõgo de Oz que narra una historia futurista y dist¾pica en el a±o 2199, ambientada en \"Satania\", una sociedad post-apocalÝptica donde las personas viven conectadas a un portal llamado \"deseos.com\". La trama combina esta historia futurista con un relato del pasado a travÚs del hallazgo de un CD-ROM con la historia de un peregrino llamado Astaroth y su acompa±ante, el espadachÝn Diego CortÚs, quienes recorren el Camino de Santiago en la Espa±a del siglo XVII. El ßlbum combina canciones que ilustran ambas historias, resultando en una obra ambiciosa y exitosa, con temas populares como \"Fiesta Pagana\" y \"La Danza del Fuego\".",
+            "precio": "50000.00",
+            "imagen": "imagenes_productos/Finisterra.jpg",
+            "fecha_creacion": "2025-11-02T02:37:10.593Z"
+        }
+    },
+    {
+        "model": "gestion_productos.cancion",
+        "pk": 1,
+        "fields": {
+            "producto": 3,
+            "nombre": "Fear Of The Dark",
+            "preescucha": "preescuchas/Fear_of_the_Dark_2015_Remaster.mp3"
+        }
+    },
+    {
+        "model": "gestion_productos.cancion",
+        "pk": 2,
+        "fields": {
+            "producto": 3,
+            "nombre": "Iron Maiden - From Here To Eternity",
+            "preescucha": "preescuchas/Iron_Maiden_-_From_Here_To_Eternity.mp3"
+        }
+    },
+    {
+        "model": "gestion_productos.cancion",
+        "pk": 3,
+        "fields": {
+            "producto": 3,
+            "nombre": "Iron Maiden- be quick or be dead",
+            "preescucha": "preescuchas/Iron_Maiden-_be_quick_or_be_dead.mp3"
+        }
+    }
+]
