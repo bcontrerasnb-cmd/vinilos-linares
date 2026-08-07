@@ -1,0 +1,56 @@
+<!-- templates/gestion_productos/detalle_producto.html -->
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 p-4 mb-4" style="background-color: #1a1a1a; border-radius: 15px; border: 1px solid #333 !important;">
+    <div class="row align-items-center">
+        <!-- Imagen tipo Vinilo Grande -->
+        <div class="col-md-5 text-center">
+            <div class="vinilo-img-container mx-auto" style="width: 250px; height: 250px; border-width: 8px !important;">
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" class="vinilo-portada" alt="{{ producto.nombre }}">
+                {% else %}
+                <div class="bg-secondary h-100 d-flex align-items-center justify-content-center vinilo-portada">
+                    <i class="bi bi-music-note" style="font-size: 5rem; color: #fff;"></i>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-7 d-flex flex-column pt-3 pt-md-0">
+            <h2 class="neon-title mb-2" style="font-size: 2.5rem;">{{ producto.nombre }}</h2>
+            <h3 class="neon-price mb-4" style="font-size: 2rem;">${{ producto.precio }}</h3>
+            <p class="fs-5" style="color: #cccccc;">{{ producto.descripcion }}</p>
+
+            {% if producto.canciones.all %}
+            <div class="p-3 rounded-3 mt-3 border" style="background-color: #0d1117; border-color: #30363d !important;">
+                <h6 class="fw-bold mb-3" style="color: #00d4ff;"><i class="bi bi-music-note-list"></i> Pistas de Preescucha:</h6>
+                <ul class="list-unstyled mb-0">
+                    {% for cancion in producto.canciones.all %}
+                    <li class="mb-3">
+                        <span class="d-block fw-bold mb-1" style="color: #c9d1d9;">{{ forloop.counter }}. {{ cancion.nombre }}</span>
+                        {% if cancion.preescucha %}
+                        <audio controls class="w-100" style="height: 35px; border-radius: 5px;">
+                            <source src="{{ cancion.preescucha.url }}" type="audio/mpeg">
+                        </audio>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="mt-auto pt-4">
+                <a href="{% url 'agregar_al_carrito' producto.id %}" class="btn btn-neon btn-lg w-100 fw-bold">
+                    <i class="bi bi-cart-plus me-2"></i> Añadir al Carrito
+                </a>
+                <div class="text-center mt-4">
+                    <a href="{% url 'lista_productos' %}" class="text-decoration-none" style="color: #8b949e;"><i class="bi bi-arrow-left"></i> Volver al catálogo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

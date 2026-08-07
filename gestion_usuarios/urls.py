@@ -1,10 +1,15 @@
+# gestion_usuarios/urls.py
 from django.urls import path
+from django.contrib.auth.views import LogoutView
 from . import views
 
 urlpatterns = [
-    path('registro/', views.vista_registro_usuario, name='registro'),
-    
-    # Usamos las vistas basadas en clase para login/logout
+    # Ruta para iniciar sesión
     path('login/', views.CustomLoginView.as_view(), name='login'),
-    path('logout/', views.CustomLogoutView.as_view(), name='logout'),
+
+    # Ruta para cerrar sesión (redirige al inicio por defecto)
+    path('logout/', LogoutView.as_view(next_page='vista_inicio'), name='logout'),
+
+    # Ruta para registrarse (la que causaba el error)
+    path('registro/', views.registro_cliente, name='registro_cliente'),
 ]

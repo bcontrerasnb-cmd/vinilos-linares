@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Evaluación 3{% endblock %}
+
+{% block content %}
+<!-- Sección Principal -->
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+    <div class="container-fluid py-4 text-center">
+        <h1 class="display-5 fw-bold text-dark">Plataforma de Gestión (Evaluación 3)</h1>
+        <p class="col-md-10 mx-auto fs-5 mt-3 text-muted">
+            Este proyecto demuestra la implementación de un sistema backend completo utilizando el framework Django.
+            Incluye módulos funcionales para la gestión de usuarios, catálogo de productos, registro de clientes,
+            sistema de carrito de compras y procesamiento de pedidos.
+        </p>
+        <div class="mt-4 gap-2 d-flex justify-content-center">
+            <a href="{% url 'lista_productos' %}" class="btn btn-primary btn-lg px-4">Ver Módulo de Productos</a>
+            <a href="/admin/" class="btn btn-outline-dark btn-lg px-4" target="_blank">Panel de Administración</a>
+        </div>
+    </div>
+</div>
+
+<!-- Tarjetas de Módulos -->
+<div class="row align-items-md-stretch mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="h-100 p-5 text-white bg-dark rounded-3 shadow-sm">
+            <h2 class="fw-bold">Autenticación</h2>
+            <p>El sistema cuenta con un flujo seguro de registro, inicio y cierre de sesión. Los usuarios pueden crear sus cuentas para acceder a las funcionalidades del sistema.</p>
+            <a href="{% url 'registro' %}" class="btn btn-outline-light mt-2">Probar Registro</a>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="h-100 p-5 bg-white border rounded-3 shadow-sm">
+            <h2 class="fw-bold text-dark">Carrito y Pedidos</h2>
+            <p class="text-muted">Lógica transaccional que permite agregar ítems al carrito, modificar cantidades y procesar las órdenes asociadas a los clientes registrados.</p>
+            <a href="{% url 'ver_carrito' %}" class="btn btn-outline-primary mt-2">Ir al Carrito</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

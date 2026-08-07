@@ -4,45 +4,60 @@ from django.contrib import messages
 from gestion_productos.models import Producto
 from .models import Carrito, ItemCarrito
 
-@login_required(login_url='login') # Si no está logueado, lo manda al login
+@login_required
 def ver_carrito(request):
-    # Obtenemos o creamos el carrito del usuario actual
     carrito, created = Carrito.objects.get_or_create(usuario=request.user)
-    return render(request, 'carrito/ver_carrito.html', {'carrito': carrito})
+    total_carrito = sum(item.subtotal for item in carrito.items.all())
 
-@login_required(login_url='login')
-def agregar_producto(request, producto_id):
-    producto = get_object_or_404(Producto, pk=producto_id)
+    contexto = {
+        'carrito': carrito,
+        'total_carrito': total_carrito,
+    }
+    return render(request, 'carrito/carrito.html', contexto)
+
+@login_required
+def agregar_al_carrito(request, producto_id):
+    producto = get_object_or_404(Producto, id=producto_id)
     carrito, created = Carrito.objects.get_or_create(usuario=request.user)
-    
-    # Buscamos si el item ya está en el carrito
     item, item_created = ItemCarrito.objects.get_or_create(carrito=carrito, producto=producto)
-    
+
     if not item_created:
         item.cantidad += 1
         item.save()
-        messages.success(request, f"Se agregó otra unidad de {producto.nombre}.")
-    else:
-        messages.success(request, f"{producto.nombre} agregado al carrito.")
-    
+
+    messages.success(request, f"¡{producto.nombre} agregado al carrito!")
     return redirect('ver_carrito')
 
-@login_required(login_url='login')
-def eliminar_producto(request, item_id):
-    item = get_object_or_404(ItemCarrito, pk=item_id, carrito__usuario=request.user)
-    nombre = item.producto.nombre
-    item.delete()
-    messages.warning(request, f"{nombre} eliminado del carrito.")
-    return redirect('ver_carrito')
-
-@login_required(login_url='login')
-def restar_producto(request, item_id):
-    item = get_object_or_404(ItemCarrito, pk=item_id, carrito__usuario=request.user)
-    
+@login_required
+def restar_del_carrito(request, item_id):
+    item = get_object_or_404(ItemCarrito, id=item_id, carrito__usuario=request.user)
     if item.cantidad > 1:
         item.cantidad -= 1
         item.save()
     else:
-        item.delete() # Si llega a 0, lo eliminamos
-        
+        item.delete()
     return redirect('ver_carrito')
+
+@login_required
+def eliminar_del_carrito(request, item_id):
+    item = get_object_or_404(ItemCarrito, id=item_id, carrito__usuario=request.user)
+    item.delete()
+    messages.info(request, "Producto eliminado del carrito.")
+    return redirect('ver_carrito')
+
+@login_required
+def checkout(request):
+    carrito = get_object_or_404(Carrito, usuario=request.user)
+    total_carrito = sum(item.subtotal for item in carrito.items.all())
+
+    if request.method == 'POST':
+        # Vaciar el carrito de la base de datos tras confirmar la compra
+        carrito.items.all().delete()
+        messages.success(request, "¡Compra realizada con éxito! Gracias por tu preferencia.")
+        return redirect('vista_inicio')
+
+    contexto = {
+        'carrito': carrito,
+        'total_carrito': total_carrito,
+    }
+    return render(request, 'carrito/checkout.html', contexto)

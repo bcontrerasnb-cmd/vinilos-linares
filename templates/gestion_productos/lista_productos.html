@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Catálogo de Vinilos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h2 class="text-light fw-bold">Catálogo de Productos</h2>
+    {% if user.is_staff %}
+    <a href="{% url 'crear_producto' %}" class="btn btn-neon fw-bold shadow-sm rounded-pill">
+        <i class="bi bi-plus-circle me-1"></i> Añadir Nuevo Producto
+    </a>
+    {% endif %}
+</div>
+
+<!-- Buscador -->
+<div class="search-container mb-5 p-3 shadow-sm">
+    <form method="get" action="{% url 'buscar_productos' %}" class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Buscar producto, artista o descripción..." value="{{ query|default:'' }}">
+        <button class="btn btn-neon px-4 border-start-0" type="submit"><i class="bi bi-search"></i> Buscar</button>
+    </form>
+</div>
+
+{% if productos %}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+    {% for producto in productos %}
+    <div class="col">
+        <div class="card card-vinilo h-100 d-flex flex-column">
+
+            <!-- Imagen Redonda Giratoria (Vinilo) -->
+            <div class="vinilo-img-container">
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" class="vinilo-portada" alt="{{ producto.nombre }}">
+                {% else %}
+                <div class="bg-secondary h-100 w-100 d-flex align-items-center justify-content-center vinilo-portada">
+                    <i class="bi bi-music-note fs-1 text-light"></i>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Contenido de la Tarjeta -->
+            <div class="d-flex flex-column flex-grow-1">
+                <h5 class="neon-title mb-2">{{ producto.nombre }}</h5>
+
+                <!-- Descripción completa con Scroll Automático -->
+                <div class="descripcion-vinilo flex-grow-1">
+                    {{ producto.descripcion }}
+                </div>
+
+                <h4 class="neon-price mb-3">${{ producto.precio }}</h4>
+
+                <!-- REPRODUCTOR CUSTOM -->
+                {% if producto.canciones.all %}
+                <div class="mb-3">
+                    {% for cancion in producto.canciones.all %}
+                    {% if cancion.preescucha %}
+                    <div class="custom-player mb-2">
+                        <button type="button" class="btn btn-neon btn-sm play-btn" style="padding: 2px 6px;" onclick="toggleAudio(this)">
+                            <i class="bi bi-play-fill"></i>
+                        </button>
+                        <span class="small fw-bold text-light text-truncate" style="font-size: 0.7rem; max-width: 60px;">
+                                                {{ cancion.nombre }}
+                                            </span>
+                        <input type="range" class="custom-range progress-bar flex-grow-1" value="0" min="0" max="30" step="0.1" oninput="seekAudio(this)">
+                        <span class="small time-display" style="color: #00d4ff; font-size: 0.7rem;">0:00</span>
+
+                        <!-- Audio Oculto -->
+                        <audio src="{{ cancion.preescucha.url }}" class="track-audio"></audio>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Botones de Acción -->
+                <div class="mt-auto d-grid gap-2">
+                    <a href="{% url 'agregar_al_carrito' producto.id %}" class="btn btn-neon btn-sm fw-bold">
+                        <i class="bi bi-cart-plus"></i> Añadir al Carrito
+                    </a>
+                    {% if user.is_staff %}
+                    <div class="d-flex gap-1 mt-1">
+                        <a href="{% url 'editar_producto' producto.pk %}" class="btn btn-outline-warning btn-sm w-50 p-1" style="font-size: 0.75rem;">Editar</a>
+                        <a href="{% url 'eliminar_producto' producto.pk %}" class="btn btn-outline-danger btn-sm w-50 p-1" style="font-size: 0.75rem;">Eliminar</a>
+                    </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-light shadow-sm text-center py-5 border rounded-3 search-container">
+    <i class="bi bi-inbox fs-1 text-muted d-block mb-3"></i>
+    <h4 class="text-secondary">No hay productos registrados.</h4>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    /* ========================================================
+       1. LÓGICA DEL REPRODUCTOR CUSTOM (Límite 30s)
+       ======================================================== */
+    function toggleAudio(btn) {
+        const player = btn.closest('.custom-player');
+        const audio = player.querySelector('.track-audio');
+        const icon = btn.querySelector('i');
+
+        // Pausar todos los demás audios del sitio
+        document.querySelectorAll('.track-audio').forEach(a => {
+            if(a !== audio) {
+                a.pause();
+                a.closest('.custom-player').querySelector('.play-btn i').classList.replace('bi-pause-fill', 'bi-play-fill');
+            }
+        });
+
+        if (audio.paused) {
+            audio.play();
+            icon.classList.replace('bi-play-fill', 'bi-pause-fill');
+        } else {
+            audio.pause();
+            icon.classList.replace('bi-pause-fill', 'bi-play-fill');
+        }
+    }
+
+    function seekAudio(slider) {
+        const player = slider.closest('.custom-player');
+        const audio = player.querySelector('.track-audio');
+        audio.currentTime = slider.value;
+    }
+
+    // Listener para actualizar barras y limitar a 30s
+    document.querySelectorAll('.track-audio').forEach(audio => {
+        audio.addEventListener('timeupdate', () => {
+            const player = audio.closest('.custom-player');
+            const slider = player.querySelector('.progress-bar');
+            const timeDisplay = player.querySelector('.time-display');
+            const btnIcon = player.querySelector('.play-btn i');
+
+            // Forzar límite máximo de 30 segundos
+            if (audio.currentTime >= 30) {
+                audio.pause();
+                audio.currentTime = 0; // Regresa al inicio
+                btnIcon.classList.replace('bi-pause-fill', 'bi-play-fill');
+            }
+
+            slider.value = audio.currentTime;
+
+            // Formatear display de tiempo (Ej: 0:15)
+            let mins = Math.floor(audio.currentTime / 60);
+            let secs = Math.floor(audio.currentTime % 60);
+            if (secs < 10) secs = "0" + secs;
+            timeDisplay.textContent = mins + ":" + secs;
+        });
+
+        audio.addEventListener('ended', () => {
+            const btnIcon = audio.closest('.custom-player').querySelector('.play-btn i');
+            btnIcon.classList.replace('bi-pause-fill', 'bi-play-fill');
+            audio.currentTime = 0;
+        });
+    });
+
+    /* ========================================================
+       2. EFECTO HOVER SOBRE EL VINILO (Medley de 7s por canción)
+       ======================================================== */
+    let hoverTimeouts = {};
+
+    document.querySelectorAll('.card-vinilo').forEach((card, index) => {
+        card.addEventListener('mouseenter', () => {
+            let audios = card.querySelectorAll('.track-audio');
+            if(audios.length === 0) return;
+
+            let currentAudioIndex = 0;
+
+            function playNextHover() {
+                // Si ya reprodujo las 7s de todas las canciones, se detiene
+                if (currentAudioIndex >= audios.length) return;
+
+                let audio = audios[currentAudioIndex];
+
+                // Silenciar todos por si acaso
+                audios.forEach(a => { a.pause(); a.currentTime = 0; });
+
+                audio.currentTime = 0;
+                audio.volume = 0.4; // Baja un poco el volumen para el hover
+
+                let playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        // Previene errores en navegadores que bloquean autoplay
+                        console.log("Autoplay bloqueado por el navegador.");
+                    });
+                }
+
+                // Cambiar a la siguiente pista a los 7 segundos exactos
+                hoverTimeouts[index] = setTimeout(() => {
+                    audio.pause();
+                    currentAudioIndex++;
+                    playNextHover();
+                }, 7000);
+            }
+
+            playNextHover();
+        });
+
+        // Al quitar el mouse de la tarjeta, se frena todo y se resetea
+        card.addEventListener('mouseleave', () => {
+            clearTimeout(hoverTimeouts[index]);
+            let audios = card.querySelectorAll('.track-audio');
+            audios.forEach(a => {
+                a.pause();
+                a.currentTime = 0;
+                a.volume = 1.0; // Restablecer volumen
+
+                // Restablecer el ícono a Play
+                let icon = a.closest('.custom-player').querySelector('.play-btn i');
+                icon.classList.replace('bi-pause-fill', 'bi-play-fill');
+            });
+        });
+    });
+</script>
+{% endblock %}

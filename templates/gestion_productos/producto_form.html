@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 65vh;">
+    <div class="col-md-10 col-lg-8">
+        <div class="form-container">
+            <h2 class="text-center mb-2 neon-title">{{ titulo }}</h2>
+            <p class="text-center text-muted mb-4">
+                Completa los datos para administrar este producto.
+            </p>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <!-- NUEVO: Panel de Gestión de Pistas de Audio -->
+                <div class="mt-4 p-4 rounded shadow-sm" style="background-color: #0d1117; border: 1px solid #30363d;">
+                    <h5 class="mb-3" style="color: #00d4ff; font-weight: 600;">
+                        <i class="bi bi-music-note-list me-2"></i> Gestión de Pistas de Preescucha
+                    </h5>
+
+                    <!-- Mostrar canciones existentes solo si estamos editando -->
+                    {% if producto and producto.canciones.all %}
+                    <p style="color: #8b949e; font-size: 0.9rem; margin-bottom: 10px; text-align: left;">
+                        Marca la casilla para <strong>eliminar</strong> una pista del catálogo:
+                    </p>
+                    <ul class="list-group mb-4 shadow-sm" style="border-radius: 10px;">
+                        {% for cancion in producto.canciones.all %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center" style="background-color: #161b22; border: 1px solid #30363d;">
+                            <div class="d-flex align-items-center">
+                                <input class="form-check-input me-3 shadow-none" type="checkbox" name="eliminar_cancion" value="{{ cancion.id }}" id="cancion_{{ cancion.id }}" style="cursor: pointer; background-color: #0d1117; border-color: #30363d;">
+                                <label class="form-check-label mb-0" for="cancion_{{ cancion.id }}" style="cursor: pointer; color: #c9d1d9;">
+                                    {{ cancion.nombre }}
+                                </label>
+                            </div>
+                            {% if cancion.preescucha %}
+                            <audio controls style="height: 35px; max-width: 200px; border-radius: 5px;">
+                                <source src="{{ cancion.preescucha.url }}" type="audio/mpeg">
+                            </audio>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    <!-- Input para subir nuevas canciones -->
+                    <div class="text-start">
+                        <label for="preescucha_files" class="form-label" style="color: #c9d1d9; font-weight: 600;">Añadir nuevas pistas de audio</label>
+                        <input type="file" class="form-control" name="preescucha_files" id="preescucha_files" multiple accept="audio/*" style="background-color: #161b22 !important; border: 1px dashed #00d4ff !important; color: #c9d1d9 !important; cursor: pointer;">
+                        <div class="helptext mt-2" style="color: #8b949e; font-size: 0.85rem;">
+                            Puedes seleccionar múltiples archivos a la vez. El sistema tomará el nombre del archivo como nombre de la pista.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mt-5">
+                    <button class="btn btn-neon btn-lg fw-bold" type="submit">
+                        <i class="bi bi-check-circle-fill me-2"></i>Guardar Cambios
+                    </button>
+                    <a href="{% url 'lista_productos' %}" class="btn btn-outline-secondary text-light mt-2" style="border-color: #30363d;">
+                        Cancelar y Volver
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

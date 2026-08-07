@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Registro de Usuario{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 65vh;">
+    <div class="col-md-8 col-lg-6">
+        <div class="form-container">
+            <div class="text-center mb-4">
+                <i class="bi bi-person-plus-fill" style="font-size: 3.5rem; color: #39ff14;"></i>
+            </div>
+
+            <h2 class="text-center mb-2 neon-title" style="color: #39ff14 !important; text-shadow: 0 0 5px rgba(57, 255, 20, 0.6);">
+                Registro de Usuario
+            </h2>
+            <p class="text-center text-muted mb-4">Crea una cuenta para comprar vinilos.</p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="d-grid gap-2 mt-4">
+                    <button class="btn btn-lg fw-bold" type="submit" style="background-color: transparent; border: 1px solid #39ff14; color: #39ff14; box-shadow: 0 0 5px rgba(57, 255, 20, 0.5) inset, 0 0 5px rgba(57, 255, 20, 0.5); transition: 0.3s;">
+                        <i class="bi bi-check-circle-fill me-2"></i> Registrarse
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-4 pt-3 border-top" style="border-color: #30363d !important;">
+                <a href="{% url 'login' %}" class="text-decoration-none" style="color: #8b949e;">
+                    ¿Ya tienes cuenta? <span style="color: #39ff14;">Inicia sesión</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

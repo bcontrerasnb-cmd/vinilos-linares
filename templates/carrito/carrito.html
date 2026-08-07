@@ -1,0 +1,63 @@
+<!-- templates/carrito/carrito.html -->
+{% extends 'base.html' %}
+
+{% block title %}Mi Carrito{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4 neon-title"><i class="bi bi-cart3"></i> Mi Carrito de Compras</h2>
+
+<div class="card border-0" style="background-color: #1a1a1a; border-radius: 15px; border: 1px solid #333 !important;">
+    <div class="card-body p-0">
+        {% if carrito.items.all %}
+        <div class="table-responsive">
+            <!-- Tabla oscura -->
+            <table class="table table-dark table-hover align-middle mb-0" style="background-color: transparent;">
+                <thead style="border-bottom: 1px solid #00d4ff;">
+                <tr>
+                    <th class="px-4 py-3 text-light">Producto</th>
+                    <th class="py-3 text-center text-light">Precio</th>
+                    <th class="py-3 text-center text-light">Cantidad</th>
+                    <th class="py-3 text-center text-light">Subtotal</th>
+                    <th class="py-3 text-center text-light">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for item in carrito.items.all %}
+                <tr style="border-bottom: 1px solid #333;">
+                    <td class="px-4 py-3 fw-bold" style="color: #00d4ff;">{{ item.producto.nombre }}</td>
+                    <td class="py-3 text-center" style="color: #c9d1d9;">${{ item.producto.precio }}</td>
+                    <td class="py-3 text-center">
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% url 'restar_del_carrito' item.id %}" class="btn btn-sm btn-outline-info"><i class="bi bi-dash"></i></a>
+                            <span class="fw-bold text-light">{{ item.cantidad }}</span>
+                            <a href="{% url 'agregar_al_carrito' item.producto.id %}" class="btn btn-sm btn-outline-info"><i class="bi bi-plus"></i></a>
+                        </div>
+                    </td>
+                    <td class="py-3 text-center fw-bold neon-price">${{ item.subtotal }}</td>
+                    <td class="py-3 text-center">
+                        <a href="{% url 'eliminar_del_carrito' item.id %}" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-4 d-flex justify-content-between align-items-center" style="background-color: #0d1117; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; border-top: 1px solid #333;">
+            <h3 class="mb-0" style="color: #c9d1d9;">Total: <span class="neon-price">${{ total_carrito }}</span></h3>
+            <a href="{% url 'checkout' %}" class="btn btn-neon btn-lg px-5">
+                Proceder al Pago <i class="bi bi-arrow-right-circle ms-2"></i>
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-cart-x mb-3" style="font-size: 4rem; color: #8b949e;"></i>
+            <h4 style="color: #c9d1d9;">Tu carrito está vacío</h4>
+            <a href="{% url 'lista_productos' %}" class="btn btn-neon mt-3">Ir al Catálogo</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

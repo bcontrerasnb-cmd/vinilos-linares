@@ -8,3 +8,4 @@ def gestion_usuarios(request):
 
 def gestion_productos(request):
     return HttpResponse("Productos")
+

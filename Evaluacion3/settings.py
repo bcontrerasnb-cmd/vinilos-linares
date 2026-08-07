@@ -21,16 +21,21 @@ ALLOWED_HOSTS = []
 
 # Application definition
 
+# Application definition
+
 INSTALLED_APPS = [
+    # 1. Aplicaciones por defecto de Django (Obligatorias)
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'core.apps.CoreConfig',
-    'gestion_usuarios.apps.GestionUsuariosConfig',
-    'gestion_productos.apps.GestionProductosConfig',
+
+    # 2. Tus aplicaciones personalizadas
+    'core',
+    'gestion_usuarios',
+    'gestion_productos',
     'registro_clientes',
     'carrito',
     'pedidos',
@@ -115,7 +120,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+
+# Esto le indica a Django que busque una carpeta llamada 'static' en la raíz de tu proyecto
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
@@ -134,12 +141,17 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # 1. La URL base para acceder a los archivos subidos (ej. /media/imagen.jpg)
 MEDIA_URL = '/media/'
-
-# 2. La ruta en tu disco duro donde se guardarán esos archivos.
-#    (Le decimos a Django que cree una carpeta 'media' en la raíz de tu proyecto)
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # ===================================================================
 
 from django.db.backends.base.base import BaseDatabaseWrapper
 BaseDatabaseWrapper.check_database_version_supported = lambda self: None
+
+# Parche de compatibilidad para MariaDB antiguo en XAMPP
+from django.db.backends.mysql.features import DatabaseFeatures
+DatabaseFeatures.can_return_columns_from_insert = False
+
+# settings.py
+LOGIN_REDIRECT_URL = 'vista_inicio'
+LOGOUT_REDIRECT_URL = 'vista_inicio'

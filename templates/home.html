@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio - Vinilos Linares{% endblock %}
+
+{% block content %}
+<div class="row align-items-center">
+    <!-- Columna de Texto -->
+    <div class="col-lg-6 mb-4">
+        <h1 class="display-4 fw-bold text-primary mb-3">Vinilos Linares</h1>
+        <h2 class="h3 text-dark fw-bold mb-3">Tu tienda de rock en todas sus variantes.</h2>
+        <p class="lead text-secondary mb-4">
+            Si el rock es tu pasión, este es tu lugar. Cada vinilo tiene una historia. ¿Cuál será la tuya?
+            Descubre nuevos lanzamientos, clásicos atemporales y joyas de colección.
+        </p>
+        <a href="{% url 'lista_productos' %}" class="btn btn-primary btn-lg px-4 shadow-sm">
+            <i class="bi bi-collection-play me-2"></i>Ver Catálogo Completo
+        </a>
+    </div>
+
+    <!-- Columna de Imagen (Póster) -->
+    <div class="col-lg-6 text-center">
+        <img src="{% static 'img/ChatGPT Image 7 ago 2026, 08_53_59 a.m.png' %}"
+             alt="Póster Oficial Vinilos Linares"
+             class="img-fluid rounded-3 shadow-lg"
+             style="border-radius: 15px; max-height: 750px; object-fit: contain;">
+    </div>
+</div>
+{% endblock %}

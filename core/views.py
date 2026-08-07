@@ -1,10 +1,13 @@
 from django.shortcuts import render
 
+from django.shortcuts import render
+
 def vista_inicio(request):
     """
-    VISTA 1: Página de Inicio (Pública).
-    Renderiza la plantilla 'core/inicio.html'.
+    Renderiza la página principal del sistema.
+    Apunta exactamente al archivo home.html que indicaste.
     """
+    return render(request, 'home.html')
     
     contexto = {
         'titulo_placeholder': 'Nombre del Emprendimiento',
